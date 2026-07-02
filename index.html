@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Naira</title>
+    <!-- Importing a super cute, rounded font for the entire page -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        body {
+            background-color: #000000; /* Black background */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-10vh) translateX(50px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* The Main Cute Pink Box Container */
+        .pink-container {
+            background-color: #ffb6c1; /* Cute soft pink box */
+            width: 85%;
+            max-width: 350px; /* Optimized strictly for smartphone view */
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0px 8px 20px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 4px solid #fff;
+        }
+
+        /* Screen 1: Proposal Style */
+        .question-text {
+            font-size: 1.4rem;
+            color: #d11a5b;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            height: 120px; /* Gives room for the No button to run around */
+            position: relative;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.1s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-yes {
+            background-color: #e91e63;
+            color: white;
+            z-index: 15;
+            width: 80%;
+        }
+
+        .btn-no {
+            background-color: #ffffff;
+            color: #e91e63;
+            position: absolute;
+            bottom: 10px;
+            width: 60%;
+            transition: all 0.2s ease;
+            z-index: 20;
+        }
+
+        /* Screen 2: Success Video Page (Hidden by default) */
+        .hidden {
+            display: none !important;
+        }
+
+        .video-box {
+            width: 100%;
+            background-color: #ff8da1; /* Darker pink border box for video */
+            border-radius: 15px;
+            padding: 8px;
+            border: 3px dashed #fff;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .video-box video {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .final-text {
+            font-size: 1.1rem;
+            color: #333333;
+            font-weight: bold; /* Bold text as requested */
+            line-height: 1.4;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Main Central Pink Box -->
+    <div class="pink-container">
+        
+        <!-- PAGE 1: THE PROPOSAL -->
+        <div id="page1">
+            <div class="question-text">
+                Will you be my girlfriend <br><strong>Naira??</strong>
+            </div>
+            <div class="btn-container" id="btnContainer">
+                <button class="btn btn-yes" onclick="acceptProposal()">Yess ofcourse</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Noo</button>
+            </div>
+        </div>
+
+        <!-- PAGE 2: THE SUCCESS VIEW -->
+        <div id="page2" class="hidden">
+            <!-- Pink inner box containing your video -->
+            <div class="video-box">
+                <!-- Replace 'your-video.mp4' with your actual video file name -->
+                <video id="myVideo" controls playsinline>
+                    <source src="your-video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <!-- Bold punchline outside the video box but inside the main container -->
+            <div class="final-text">
+                " Ik tum accept krogi now we both are Gay couple because you're no less than MAN "
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Generate floating heart emojis in background
+        const heartBg = document.getElementById('heartBg');
+        const emojis = ['❤️', '💖', '💝', '💕', '💗'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3 to 6s
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px'; // 15px to 30px
+            
+            heartBg.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // 2. Make the "Noo" button run away randomly inside the pink container bounds
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('btnContainer');
+
+        function moveNoButton() {
+            // Calculate boundaries so the button stays within the button container area nicely
+            const containerWidth = container.clientWidth;
+            const containerHeight = container.clientHeight;
+            
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            // Random position coordinates
+            const randomX = Math.floor(Math.random() * (containerWidth - btnWidth));
+            const randomY = Math.floor(Math.random() * (containerHeight - btnHeight));
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // 3. Handle transition to Page 2 when "Yess ofcourse" is clicked
+        function acceptProposal() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            
+            // Try to auto-play the video smoothly once opened
+            const video = document.getElementById('myVideo');
+            video.play().catch(error => {
+                console.log("Autoplay blocked by browser. User will click play manually.");
+            });
+        }
+    </script>
+</body>
+</html>
